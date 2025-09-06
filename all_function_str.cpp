@@ -49,7 +49,7 @@ int main(){
     FILE * ptrFile = fopen("file.txt" , "r");
     char str4[100] = { 0 };
     if (ptrFile == NULL)
-        printf("Ошибка открытия файла");
+        printf("File opening error!");
     else
     {
      if (my_fgets(str4, 100, ptrFile) != NULL )
@@ -230,6 +230,7 @@ char* my_getline( char *buf, int num, char delim ){
 
     return buf;
 }
+
 
 
 

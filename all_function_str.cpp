@@ -5,12 +5,12 @@
 int my_puts( const char* str );
 const char* my_strchr( const char* str, int c );
 int my_strlen( const char* str );
-char * my_strcpy( char * dest, const char * srcptr );
-char * my_strncpy( char * dest, const char * srcptr, size_t num );
-char * my_strcat( char * dest, const char * src );
-char * my_strncat( char * dest, const char * src, size_t n );
+char* my_strcpy( char * dest, const char * srcptr );
+char* my_strncpy( char * dest, const char * srcptr, size_t num );
+char* my_strcat( char * dest, const char * src );
+char* my_strncat( char * dest, const char * src, size_t n );
 int atoi( const char * str );
-char *my_fgets( char *str, int n, FILE *ptrFile );
+char* my_fgets( char *str, int n, FILE *ptrFile );
 char* my_strdup( const char *str );
 char* my_getline( char *buf, int num, char delim );
 
@@ -36,13 +36,12 @@ int main(){
     char str2[100] = { 0 };
     my_strcpy( str2, "ABCDE+" );
     my_strcat( str2, "FGHIJK" );
-    puts(str2);
+    my_puts(str2);
     printf("____________________________________\n");
     char str3[100] = { 0 };
     my_strcpy( str3, "ABCDE+" );
     my_strncat( str3, "FGHIJK", num );
-    puts(str3);
-    free(str3);
+    my_puts(str3);
     printf("____________________________________\n");
     printf("%d\n", atoi("2033"));
     printf("____________________________________\n");
@@ -230,6 +229,7 @@ char* my_getline( char *buf, int num, char delim ){
 
     return buf;
 }
+
 
 
 

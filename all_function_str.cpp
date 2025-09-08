@@ -10,9 +10,9 @@ char* my_strncpy( char * dest, const char * srcptr, size_t num );
 char* my_strcat( char * dest, const char * src );
 char* my_strncat( char * dest, const char * src, size_t n );
 int my_atoi( const char * str );
-char* my_fgets( char *str, int n, FILE *ptrFile );
+char*my_fgets( char *str, int n, FILE *ptrFile );
 char* my_strdup( const char *str );
-char* my_getline( char *buf, int num, char delim );
+int my_getdelim(char **lineptr, size_t *num, int delim, FILE* ptrFile);
 
 int main(){
     int num = 8;
@@ -42,6 +42,7 @@ int main(){
     my_strcpy( str3, "ABCDE+" );
     my_strncat( str3, "FGHIJK", num );
     my_puts(str3);
+    free(str3);
     printf("____________________________________\n");
     printf("%d\n", atoi("2033"));
     printf("____________________________________\n");
@@ -60,8 +61,12 @@ int main(){
     dup = my_strdup( "THIS IS COPY STR!" );
     my_puts(dup);
     printf("____________________________________\n");
-    char str5[] = {0};
-    my_puts(my_getline(str5, num, '\n'));
+    char* str5 = "";
+    size_t num1 = 5;
+    char** lineptr = &str5;
+    int delim = '*';
+    my_getdelim(lineptr, &num1, delim, stdin);
+    my_puts(*lineptr);
 }
 
 
@@ -76,7 +81,7 @@ int my_puts( const char* str ){
 
 }
 
-const char* my_strchr( const char* str, int c ){
+const char * my_strchr( const char* str, int c ){
 
     assert(str);
 
@@ -176,7 +181,7 @@ int my_atoi( const char * str ){
     return num * sign;
 }
 
-char *my_fgets( char *str, int n, FILE *ptrFile ){
+char * my_fgets( char *str, int n, FILE *ptrFile ){
 
     assert(str);
     assert(ptrFile);
@@ -194,7 +199,7 @@ char *my_fgets( char *str, int n, FILE *ptrFile ){
     }
 }
 
-char* my_strdup( const char *str ){
+char * my_strdup( const char *str ){
 
     assert(str);
 
@@ -206,32 +211,45 @@ char* my_strdup( const char *str ){
     return ptr;
 }
 
-char* my_getline( char *buf, int num, char delim ){
+int my_getdelim(char **lineptr, size_t *num, int delim, FILE* ptrFile){
 
-    assert(buf);
+    assert(lineptr);
+    assert(*lineptr);
+    assert(num);
+    assert(ptrFile);
 
-    char ch = '%';
-    int len = 1;
+    *lineptr = (char*)calloc(*num, sizeof(char));
+    assert(*lineptr);
 
-    while((ch = getchar()) != delim && len <= num && ch != EOF){
+    int cnt = 0;
+    char c = '%';
 
-        char* buf2 = (char*)calloc(++len, sizeof(char));
+    while((c = getc(ptrFile)) != EOF && cnt < *num){
 
-        for(int i = 0; i < len - 2; i++)
-            *(buf2 + i) = *(buf + i);
+        if (cnt == *num - 1){
+            *lineptr = (char*)realloc(*lineptr-cnt, *num + 100);
 
-        *(buf2 + len - 2) = ch;
+            assert(*lineptr);
 
-        buf = buf2;
+            *lineptr += cnt;
+            *num += 100;
+        }
+
+        *(*lineptr)++ = c;
+        cnt++;
+
+        if (c == '\n' || c == delim)
+            break;
     }
 
-    *(buf+len-1) = '\0';
+    **lineptr = '\0';
 
-    return buf;
+    *lineptr = (char*)realloc(*lineptr-cnt, my_strlen(*lineptr-cnt) + 1);
+    assert(*lineptr);
+
+    *num = my_strlen(*lineptr) + 1;
+    return *num;
 }
-
-
-
 
 
 
